@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q4 Drill 1</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #111;
+      color: white;
+    }
+    h1 {
+      color: gold;
+    }
+    #result {
+      font-weight: bold;
+      font-size: 20px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body class="container mt-5">
+
+<h1>Heat Index Checker</h1>
+
+<button onclick="toggleInstructions()" class="btn btn-warning mb-3">▼ Note</button>
+
+<p id="instructions" style="display:none;">
+Input the temperature (°C) and humidity (%), then click Check to see the heat index and its status.
+</p>
+
+<div class="mb-3">
+  <label>Degree in °C</label>
+  <input type="number" id="temp" class="form-control">
+</div>
+
+<div class="mb-3">
+  <label>Humidity in %</label>
+  <input type="number" id="humidity" class="form-control">
+</div>
+
+<button onclick="calculateHeatIndex()" class="btn btn-warning">Check</button>
+
+<h2 class="mt-4">Result</h2>
+<p id="result"></p>
+
+<script>
+// toggle instructions
+function toggleInstructions() {
+  let instr = document.getElementById("instructions");
+  instr.style.display = (instr.style.display === "none") ? "block" : "none";
+}
+
+// calculate heat index
+function calculateHeatIndex() {
+
+  let temp = parseFloat(document.getElementById("temp").value);
+  let humidity = parseFloat(document.getElementById("humidity").value);
+
+  let heatIndex = temp + (0.33 * humidity) - 4;
+
+  let status = "";
+  let color = "";
+
+  if (heatIndex <= 27) {
+    status = "Comfortable / Cool";
+    color = "lightblue";
+  } else if (heatIndex <= 32) {
+    status = "Warm";
+    color = "yellow";
+  } else if (heatIndex <= 37) {
+    status = "Hot";
+    color = "orange";
+  } else if (heatIndex <= 41) {
+    status = "Very Hot / Caution";
+    color = "orangered";
+  } else {
+    status = "Extreme Heat / Danger";
+    color = "red";
+  }
+
+  // window alert
+  alert("Heat Index: " + heatIndex.toFixed(2) + " °C\nStatus: " + status);
+
+  // display on page
+  let resultElement = document.getElementById("result");
+  resultElement.innerHTML =
+    "Heat Index: " + heatIndex.toFixed(2) + " °C <br>Status: " + status;
+
+  resultElement.style.color = color;
+}
+</script>
+
+</body>
+</html>
